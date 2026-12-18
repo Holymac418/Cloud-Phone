@@ -1,6 +1,9 @@
 {
   "name": "Cloud Phone (Android 11 emulator)",
-  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
   "privileged": true,
   "hostRequirements": {
     "cpus": 4,
@@ -9,7 +12,10 @@
   },
   "forwardPorts": [6080],
   "portsAttributes": {
-    "6080": { "label": "Android screen (noVNC)", "onAutoForward": "notify" }
+    "6080": {
+      "label": "Android screen (noVNC)",
+      "onAutoForward": "notify"
+    }
   },
   "postStartCommand": "bash .devcontainer/start-android.sh"
 }
